@@ -30,7 +30,9 @@ One of several actions that needs to be performed to meet the demand for a SKU. 
 * Maximum lot-size
 * Is_Delivery_Task - a flag that indicates if this task is used to "deliver" (or fulfill) the demand for the SKU.  
 
-Note: If the "is_delivery_task" flag is enabled, then this task is a proxy for the shipment of the SKU from the factory to the customer.  As a result, it typically uses the "setup time" as a proxy for the shipment time and the "per unit cycle time" is set to 0.
+Note 1: From a data specification standpoint, it may be sufficient that the combination of the SKUID and the task number be unique although at this time, we require just the task number to be unique.
+
+Note 2: If the "is_delivery_task" flag is enabled, then this task is a proxy for the shipment of the SKU from the factory to the customer.  As a result, it typically uses the "setup time" as a proxy for the shipment time and the "per unit cycle time" is set to 0.
 
 
 ## INCOMPLETE -- more material to come
