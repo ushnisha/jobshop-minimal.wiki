@@ -32,11 +32,33 @@ One of several actions that needs to be performed to meet the demand for a SKU. 
 * Predecessor and Successor Tasks (if any)
 * List of (alternate) Workcenters that the task may load
 
-Note 1: From a data specification standpoint, it may be sufficient that the combination of the SKUID and the task number be unique although at this time, we require even the task number alone to be unique.
+### Notes on modeling a Task:
 
-Note 2: If the "is_delivery_task" flag is enabled, then this task is a proxy for the shipment of the SKU from the factory to the customer.  As a result, it typically uses the "setup time" as a proxy for the shipment time and the "per unit cycle time" is set to 0.
+* From a data specification standpoint, it may be sufficient that the combination of the SKUID and the task number be unique although at this time, we require even the task number alone to be unique.
 
-Note 3: The predecessor and successor tasks together define the "chain" or "routing" of tasks that need to be performed in sequence to satisfy the demand for an SKU.  The upstream most task which consumes the raw material has no predecessor and has only a successor.  The downstream most task, which is has the is_delivery_task enabled has only a predecessor and no successor.
+* If the "is_delivery_task" flag is enabled, then this task is a proxy for the shipment of the SKU from the factory to the customer.  As a result, it typically uses the "setup time" as a proxy for the shipment time and the "per unit cycle time" is set to 0.
 
-Note 4: A task may be performed on one or more workcenters (that is, there may be one or more machines/workcenters which are capable of performing that task.  There may be a preferred machine/workcenter on which we would like to run the task; if that workcenter is not available, then we will use the next alternate and so on.
+* The predecessor and successor tasks together define the "chain" or "routing" of tasks that need to be performed in sequence to satisfy the demand for an SKU.  The upstream most task which consumes the raw material has no predecessor and has only a successor.  The downstream most task, which is has the is_delivery_task enabled has only a predecessor and no successor.
+
+* A task may be performed on one or more workcenters (that is, there may be one or more machines/workcenters which are capable of performing that task.  There may be a preferred machine/workcenter on which we would like to run the task; if that workcenter is not available, then we will use the next alternate and so on.
+
+* Not all tasks need to load a workcenter.  Typically, a task that delivers the SKU to the customer to satisfy the demand may be a simple shipping task which does not load any workcenter.
+
+## Workcenter:
+
+A machine on which a Task is performed/run.  A workcenter has the following attributes:
+
+* A unique name or workcenter ID
+* An efficiency calendar associated with the workcenter
+* A criticality index (proxy for how important it is to solve overloads on this workcenter)
+* The maximum number of setups we want to perform on this workcenter in one shift
+
+### Notes on modeling the Workcenter:
+
+* The efficiency calendar is also a proxy for the availability of the workcenter.  If the workcenter is down for maintenance (scheduled or otherwise), or if the factory does not work on weekends, these dates/times will have an efficiency of 0.  Any non-zero value represented in the efficiency calendar will represent the true efficiency of the workcenter.  More details on modeling the efficiency will be given under the Calendar and CalendarShift models.
+
+* At this time, criticality is user specified.  It is not used by any planning algorithm to resolve overload problems.  However, going forward, there is opportunity for the planning algorithm to identify critical workcenters based on static and dynamic considerations.
+
+* The maximum number of setups per shift is again a user specified guidance to the planning algorithm.  While technically it may be possible to setup more any number of jobs in a shift if the setup times are low; however, from an execution standpoint there are always practical considerations that limit the number of job setups/changeovers and all of these constraints cannot be modeled in a software solution.
+
 ## INCOMPLETE -- more material to come
