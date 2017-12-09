@@ -93,4 +93,4 @@ The expected result is as follows:
 >  - PART002-OP20 [ 2018-01-06T00:00 - 2018-01-07T00:00] Qty: 270; DemandID: DMD002; Plan: Basic Plan; Loads: RES003  
 
 
-## INCOMPLETE -- additional information needs to be added
+## INCOMPLETE -- more information needs to be added
