@@ -61,4 +61,40 @@ A machine on which a Task is performed/run.  A workcenter has the following attr
 
 * The maximum number of setups per shift is again a user specified guidance to the planning algorithm.  While technically it may be possible to setup more any number of jobs in a shift if the setup times are low; however, from an execution standpoint there are always practical considerations that limit the number of job setups/changeovers and all of these constraints cannot be modeled in a software solution.
 
+
+## Calendar and CalendarShift:
+
+A Calendar has the following properties:
+
+* A unique calendar name
+* A calendar type (at this time, only the EFFICIENCY_CALENDAR type is supported)
+* A list of shifts that define the availability of this calendar
+
+Each Calendarshift is represented by:
+
+* A unique shift ID
+* A start date/time
+* An end date/time
+* A shift priority
+* A value
+
+Notes on modeling CalendarShift:
+
+* While we typically think of a shift as an 8 hour working period with 3 working shifts in a day, there are no restrictions on how these shifts can be created during actual modeling.  Shifts can overlap multiple days, and can be of varying length.
+
+* The shift priority is a user specified value which can indicate the importance of a particular shift when compared to other shifts.  It is typically preferable to have some shifts at 100% utilization on all workcenters before loading the lower priority shifts - especially in the context of alternate workcenters.  At this time, there is no planning algorithm support for this priority field.  It is a place holder for future enhancements.
+
+* The value in the calendar shift depends on this kind of calendar we are modeling.  Since at this time, we only support EFFICIENCY calendars, this value is a number between 0.0 and 1.0.  A value of 0.0 indicates that the shift is closed (for either maintenance or due to breakdown of the equipment or due to a holiday).  A value of 1.0 indicates that the efficiency of the workcenter is 100%.  If the efficiency value is between 0.0 and 1.0, this means that a task that runs on this shift will take normal than the standard time taken to complete that task for the specified quantity.  The time taken by the task will be = (standard-time/efficiency).
+
+## TaskPlan:
+
+A TaskPlan is a planning instance of a Task.  It has the following properties:
+
+* A quantity representing the number of units of the part processed in that TaskPlan
+* Start date/time of the taskplan
+* End date/time of the taskplan
+* Workcenter ID of the resource (if any) loaded by the taskplan
+* Demand ID of the demand for which this TaskPlan was created/planned
+
+
 ## INCOMPLETE -- more material to come
