@@ -96,5 +96,10 @@ A TaskPlan is a planning instance of a Task.  It has the following properties:
 * Workcenter ID of the resource (if any) loaded by the taskplan
 * Demand ID of the demand for which this TaskPlan was created/planned
 
+### Notes on the TaskPlan Model:
 
-## INCOMPLETE -- more material to come
+* The quantity of the TaskPlan will affect its length since the standard time to complete a TaskPlan is given by: **_setup_time + quantity * per_unit_cycle_time_**
+
+* The length of the TaskPlan is also affected by the Workcenter that it loads.  The efficiency calendar and holiday schedule of that Workcenter can cause the TaskPlan to be stretched considerably longer than the standard time as defined in the earlier note.
+
+* Each TaskPlan is also aware of the Demand for which it is planned.  It is possible that the TaskPlan quantity need not match the Demand quantity (due to lot-sizing or other considerations).  When the TaskPlan quantity is larger than the corresponding Demand quantity, that will gives us to opportunity to use the excess quantity for some other Demand.  This feature is currently unsupported and for now, we assume that we can always plan the TaskPlan quantity to be lesser than or equal to the Demand quantity.
