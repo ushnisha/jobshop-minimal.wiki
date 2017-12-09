@@ -48,7 +48,7 @@ Now, we are ready to look at specific test cases.
 
 * The demand for PART001 has a priority of 1, while the demand for PART002 has a priority of 2.  That is, the demand for PART001 has a higher priority and is planned first.  We will see the effect of this in future test plans.
 
-* The CONSTRAINED_RESOURCE planning parameter is set to FALSE.  This means that while resource holidays, non-working shifts, and efficiency is taken into considerations, it is possible for the solver to schedule two taskplans at the exact same time (or overlap) on the same Workcenter.  This is an infeasible plan, but is useful in many scenarios where we want to see the "JUST IN TIME" plan ignoring all resource constraints (or assuming infinite capacity).
+* The RESOURCE_CONSTRAINED planning parameter is set to FALSE.  This means that while resource holidays, non-working shifts, and efficiency is taken into considerations, it is possible for the solver to schedule two taskplans at the exact same time (or overlap) on the same Workcenter.  This is an infeasible plan, but is useful in many scenarios where we want to see the "JUST IN TIME" plan ignoring all resource constraints (or assuming infinite capacity).
 
 The expected result is as follows:
 
