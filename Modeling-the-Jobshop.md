@@ -78,7 +78,7 @@ Each Calendarshift is represented by:
 * A shift priority
 * A value
 
-Notes on modeling CalendarShift:
+### Notes on modeling CalendarShift:
 
 * While we typically think of a shift as an 8 hour working period with 3 working shifts in a day, there are no restrictions on how these shifts can be created during actual modeling.  Shifts can overlap multiple days, and can be of varying length.
 
