@@ -69,11 +69,11 @@ The expected result is as follows:
 * The output format may be a little strange/difficult to read and get used to, but once you familiarize yourself with it, following through the different test variations and understanding how the planning algorithm accounts for different constraints becomes very easy to follow/understand.
 
 <pre>
-#### Demands:  
+<strong>Demands:</strong>  
 `PART001-DMD001; Priority: 1; Due: 270 on 2018-01-14T00:00; Planned: 270 on 2018-01-14T00:00`  
 `PART002-DMD002; Priority: 2; Due: 270 on 2018-01-14T00:00; Planned: 270 on 2018-01-14T00:00`  
   
-#### TaskPlans:  
+<strong>TaskPlans:</strong>  
 `PART001-OP10 [ 2018-01-05T00:00 - 2018-01-06T00:00] Qty: 270; DemandID: DMD001; Plan: Basic Plan; Loads: RES001`  
 `PART001-OP20 [ 2018-01-06T00:00 - 2018-01-07T00:00] Qty: 270; DemandID: DMD001; Plan: Basic Plan; Loads: RES003`  
 `PART001-SHIP [ 2018-01-07T00:00 - 2018-01-14T00:00] Qty: 270; DemandID: DMD001; Plan: Basic Plan; Loads: null`  
@@ -81,7 +81,7 @@ The expected result is as follows:
 `PART002-OP20 [ 2018-01-06T00:00 - 2018-01-07T00:00] Qty: 270; DemandID: DMD002; Plan: Basic Plan; Loads: RES003`  
 `PART002-SHIP [ 2018-01-07T00:00 - 2018-01-14T00:00] Qty: 270; DemandID: DMD002; Plan: Basic Plan; Loads: null`  
   
-#### WorkcenterPlans:  
+<strong>WorkcenterPlans:</strong>  
 `RES001`  
 ` - PART001-OP10 [ 2018-01-05T00:00 - 2018-01-06T00:00] Qty: 270; DemandID: DMD001; Plan: Basic Plan; Loads: RES001`  
 ` - PART002-OP10 [ 2018-01-05T00:00 - 2018-01-06T00:00] Qty: 270; DemandID: DMD002; Plan: Basic Plan; Loads: RES001`  
