@@ -82,8 +82,8 @@ The expected result is as follows:
   
 #### WorkcenterPlans:  
 ` RES001`  
-` - PART001-OP10 [ 2018-01-05T00:00 - 2018-01-06T00:00] Qty: 270; DemandID: DMD001; Plan: Basic Plan; Loads: RES001`  
-` - PART002-OP10 [ 2018-01-05T00:00 - 2018-01-06T00:00] Qty: 270; DemandID: DMD002; Plan: Basic Plan; Loads: RES001`  
+` - PART001-OP10 [ 2018-01-05T00:00 - 2018-01-06T00:00] Qty: 270; DemandID: DMD001; Plan: Basic Plan; Loads: RES001`
+` - PART002-OP10 [ 2018-01-05T00:00 - 2018-01-06T00:00] Qty: 270; DemandID: DMD002; Plan: Basic Plan; Loads: RES001`
 
 ` RES002`  
 
