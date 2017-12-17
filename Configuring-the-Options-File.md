@@ -1,0 +1,51 @@
+The usage for this application is:
+
+`java -jar lib/JobShop.jar <path to option file>`
+
+The option file is a simple text file that contains a list of option keys and values, one per line.  The key and value are separated by a comma.
+
+## Option File Specified:
+
+If the option file is specified, then the following option combinations are recommended based on the two main supported usage scenarios.
+
+### Reading data from flatfiles:
+
+> **input_mode** -> FLATFILE  
+> **datadir **   -> "path to the directory containing the csv input files"  
+
+For example:
+> input_mode,FLATFILE  
+> datadir,/home/user/projects/jobshop-minimal/tests/test0001  
+
+### Reading from a database:
+
+> **input_mode** -> DATABASE  
+> **db_connection_string** -> "suitable jdbc connection string"  
+> **db_username** -> "username"  
+> **db_password** -> "password"  
+
+For example:
+
+> input_mode,DATABASE  
+> db_connection_string,"jdbc:sqlite:/home/user/projects/jobshop-minimal/db/jobshop.db"  
+> db_username,  
+> db_password,  
+
+* In the above example, we are using a sqlite3 database, and therefore the db_username and db_password fields are not required in the option file.  However, for databases that support authenticated access, you will need to configure these options suitably.  
+
+* Please be advised that placing passwords in a clear text file is always a security problem based on the file permissions and the people who have access to the machine on which you run this program.
+
+* For more details on how to configure the connection string for the database of your choice, contact your database administrator or refer to the documentation of the jdbc driver provider.
+
+
+If we use a database, then it is the responsibility of the user to also modify the "manifest.txt" file and add the appropriate jdbc driver for that database to the Class-Name option, and copy the jdbc driver file to the "lib" subdirectory in the root folder of the project before building the project.  For example, the default manifest.txt provided with this project is listed below:
+
+> Main-Class: com.ushnisha.JobShop.JobShop  
+> Class-Path: sqlite-jdbc-3.16.1.jar  
+
+The sqlite3 jdbc driver library provided by https://github.com/xerial/sqlite-jdbc is used in the example above.  These files are never included with this project and you will need to obtain them on your own and place them as described above.
+
+## Option File NOT Specified:
+
+If the option file is not specified, then we automatically look in the "data" subdirectory in the root folder of the project and try to load csv flatfiles from it.  However, we strongly recommend that you use the option file with one of the option combinations described above.
+
