@@ -11,7 +11,7 @@ If the option file is specified, then the following option combinations are reco
 ### Reading data from flatfiles:
 
 > **input_mode** -> FLATFILE  
-> **datadir **   -> "path to the directory containing the csv input files"  
+> **datadir**    -> "path to the directory containing the csv input files"  
 
 For example:
 > input_mode,FLATFILE  
