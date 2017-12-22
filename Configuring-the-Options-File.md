@@ -2,7 +2,7 @@ The usage for this application is:
 
 `java -jar lib/JobShop.jar <path to option file>`
 
-The option file is a simple text file that contains a list of option keys and values, one per line.  The key and value are separated by a comma.
+The option file is a simple text file that contains a list of option keys and values, one per line.  The key and value are separated by the equal sign.
 
 ## Option File Specified:
 
@@ -11,29 +11,31 @@ If the option file is specified, then the following option combinations are reco
 ### Reading data from flatfiles:
 
 > **input_mode** -> FLATFILE  
-> **datadir**    -> "path to the directory containing the csv input files"  (*without the double quotes!*)
+> **datadir**    -> "path to the directory containing the csv input files"  (*without the double quotes!*)  
 
 For example:
-> input_mode,FLATFILE  
-> datadir,/home/user/projects/jobshop-minimal/tests/test0001  
+> input_mode=FLATFILE  
+> datadir=/home/user/projects/jobshop-minimal/tests/test0001  
 
 ### Reading from a database:
 
 > **input_mode** -> DATABASE  
-> **db_connection_string** -> "suitable jdbc connection string"    (*without the double quotes!*)
-> **db_username** -> "username"    (*without the double quotes!*)
-> **db_password** -> "password"    (*without the double quotes!*)
+> **db_connection_string** -> "suitable jdbc connection string"    (*without the double quotes!*)  
+> **db_username** -> "username"    (*without the double quotes!*)  
+> **db_password** -> "password"    (*without the double quotes!*)  
 
 For example:
 
-> input_mode,DATABASE  
-> db_connection_string,jdbc:sqlite:/home/user/projects/jobshop-minimal/db/jobshop.db
-> db_username,  
-> db_password,  
+> input_mode=DATABASE  
+> db_connection_string=jdbc:sqlite:/home/user/projects/jobshop-minimal/db/jobshop.db  
+> db_username=  
+> db_password=  
 
 * In the above example, we are using a sqlite3 database, and therefore the db_username and db_password fields are not required in the option file.  However, for databases that support authenticated access, you will need to configure these options suitably.  
 
 * Please be advised that placing passwords in a clear text file is always a security problem based on the file permissions and the people who have access to the machine on which you run this program.
+
+* Since the separator is the equal sign, the db_password may not contain an equal sign.
 
 * For more details on how to configure the connection string for the database of your choice, contact your database administrator or refer to the documentation of the jdbc driver provider.
 
