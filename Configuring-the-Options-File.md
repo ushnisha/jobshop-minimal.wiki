@@ -11,7 +11,7 @@ If the option file is specified, then the following option combinations are reco
 ### Reading data from flatfiles:
 
 > **input_mode** -> FLATFILE  
-> **datadir**    -> "path to the directory containing the csv input files"  
+> **datadir**    -> "path to the directory containing the csv input files"  (*without the double quotes!*)
 
 For example:
 > input_mode,FLATFILE  
@@ -20,14 +20,14 @@ For example:
 ### Reading from a database:
 
 > **input_mode** -> DATABASE  
-> **db_connection_string** -> "suitable jdbc connection string"  
-> **db_username** -> "username"  
-> **db_password** -> "password"  
+> **db_connection_string** -> "suitable jdbc connection string"    (*without the double quotes!*)
+> **db_username** -> "username"    (*without the double quotes!*)
+> **db_password** -> "password"    (*without the double quotes!*)
 
 For example:
 
 > input_mode,DATABASE  
-> db_connection_string,"jdbc:sqlite:/home/user/projects/jobshop-minimal/db/jobshop.db"  
+> db_connection_string,jdbc:sqlite:/home/user/projects/jobshop-minimal/db/jobshop.db
 > db_username,  
 > db_password,  
 
