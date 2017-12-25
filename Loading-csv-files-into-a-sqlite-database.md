@@ -12,15 +12,15 @@ This script requires 3 arguments.
 
 > 3. Path to the directory containing the csv text files with suitable data.  Any of the tests/testXXXX directories can be used as a template for creating your data.  
 
-For example, you could run this python script from the root directory of the project as follows (spacing exaggerated to separate the parameters for easy reading):
+For example, you could run this python script from the root directory of the project as follows:
 
-> **python&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scripts/load_sqlite_db.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scripts/load_sequence.txt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;db/jobshop.db&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests/test0001**
+> **python scripts/load_sqlite_db.py scripts/load_sequence.txt db/jobshop.db tests/test0001**
 
 to load the test plan named _test0001_ into the database.  
 
 You could then invoke the application by running the following command:
 
-> **java&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-jar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lib/JobShop.jar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;jobshop_options.opt**
+> **java -jar lib/JobShop.jar jobshop_options.opt**
 
 where the file jobshop_options.txt contains the following lines:
 > input_mode,DATABASE  
@@ -35,12 +35,12 @@ The shell script is available at: https://github.com/ushnisha/jobshop-minimal/bl
 It requires 3 arguments:
 
 > 1. Path to the root directory of the jobshop-minimal project  
-> 2. Path to the directory containing the csv data files  
-> 3. Path to the database file location  
+> 2. Path to the database file location  
+> 3. Path to the directory containing the csv data files  
 
 For example, you could run this shell script as follows from the root directory of the project (spacing exaggerated to separate the parameters for easy reading):
 
-> **scripts/load_sqlite_db.sh&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests/test0001&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;db/jobshop.db**
+> **scripts/load_sqlite_db.sh . db/jobshop.db tests/test0001**
 
 and it will load the dataset into the sqlite database.  You can then run the jobshop-minimal application as described earlier.
 
