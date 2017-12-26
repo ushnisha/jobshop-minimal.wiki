@@ -1,4 +1,14 @@
-This page provides more information on how to use the utility scripts to load csv text files into a database.  Helper scripts are currently available for sqlite, mysql and postgresql and we explain the usage below:
+This page provides more information on how to use the utility scripts to load csv text files into a database.  Helper scripts are currently available for sqlite, mysql and postgresql and we explain the usage below.
+
+# Required csv file format:
+
+1. The csv files must have names of the format "tablename.csv" for each of the tables we wish to load.
+
+2. A header row, starting with the "#" symbol must be provided for each file.  The header must contain a comma separated list of the column names which must be in the exact same order as specified in the database schema files.
+
+3. You can use the csv files provided in the tests/testXXXX directories to guide you in the creation of these files.  All columns MUST be specified (as specified in the test plan examples) for these scripts to work.
+
+Of course, you can always choose any other method/tools to populate the database of your choice and ignore the scripts provided below if you find the above requirements excessively restrictive.
 
 # Loading csv files into a *sqlite* database:
 
