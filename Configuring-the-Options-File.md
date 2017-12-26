@@ -50,9 +50,9 @@ A mysql example:
 If we use a database, then it is the responsibility of the user to also modify the "manifest.txt" file and add the appropriate jdbc driver for that database to the Class-Name option, and copy the jdbc driver file to the "lib" subdirectory in the root folder of the project before building the project.  For example, the default manifest.txt provided with this project is listed below:
 
 > Main-Class: com.ushnisha.JobShop.JobShop  
-> Class-Path: sqlite-jdbc-3.16.1.jar  
+> Class-Path: sqlite-jdbc-3.16.1.jar postgresql-42.1.4.jar mysql-connector-java-5.1.45-bin.jar  
 
-The sqlite3 jdbc driver library provided by https://github.com/xerial/sqlite-jdbc is used in the example above.  These files are never included with this project and you will need to obtain them on your own and place them as described above.
+The sqlite3 jdbc driver library provided by https://github.com/xerial/sqlite-jdbc is used in the example above.  Please refer to the official websites for mysql and postgresql to search for appropriate jdbc drivers for these databases.  These files are never included with this project and you will need to obtain them on your own and place them as described above.
 
 ## Option File NOT Specified:
 
