@@ -24,7 +24,7 @@ For example:
 > **db_username** -> "username"    (*without the double quotes!*)  
 > **db_password** -> "password"    (*without the double quotes!*)  
 
-For example:
+A sqlite example:
 
 > input_mode|DATABASE  
 > db_connection_string|jdbc:sqlite:/home/user/projects/jobshop-minimal/db/jobshop.db  
@@ -32,6 +32,13 @@ For example:
 > db_password|  
 
 * In the above example, we are using a sqlite3 database, and therefore the db_username and db_password fields are not required in the option file.  However, for databases that support authenticated access, you will need to configure these options suitably.  
+
+A mysql example:
+
+> input_mode|DATABASE  
+> db_connection_string|jdbc:mysql://localhost/jobshop?useSLL=false  
+> db_username|jobshop  
+> db_password|minimalisbest  
 
 * Please be advised that placing passwords in a clear text file is always a security problem based on the file permissions and the people who have access to the machine on which you run this program.
 
