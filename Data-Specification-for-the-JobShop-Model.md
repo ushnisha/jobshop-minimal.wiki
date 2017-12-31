@@ -2,11 +2,13 @@ In this page, we discuss the various data tables/files that are used to create t
 
 The specification described in this page describes a database schema and the corresponding csv text files that are used to specify the test plan data.
 
-The latest sqlite ddl is available at: https://github.com/ushnisha/jobshop-minimal/blob/master/db/jobshop_schema_sqlite.ddl
+The latest SQL schema for sqlite, mysql and postgresql are available in the "db" folder.
 
-The csv text files used in the test plans mirror the schema described above.  The header row contains the names of each of the columns as specified in the schema and the flat files can be used to load the data into a sqlite database using the loading script provided at: https://github.com/ushnisha/jobshop-minimal/blob/master/scripts/load_sqlite_db.sh
+The csv text files used in the test plans mirror the schema described above.  The header row contains the names of each of the columns in the exact same order as specified in the schema.
 
-The csv data files must have exact matching names and the columns/data specified in exactly the same order as used in the test plans; it must also have an identical header row for the above script to work correctly.  The headers rows are listed below for reference:
+The flat files can be used to load the data into a database using the loading scripts provided in the scripts folder.  Please refer to the wiki article at: https://github.com/ushnisha/jobshop-minimal/wiki/Loading-csv-files-into-a-database for details on how to load the csv files into a database of your choice.
+
+The csv data files must have exact matching names and the columns/data specified in exactly the same order as used in the test plans; it must also have an identical header row for the helper/loader scripts to work correctly.  The headers rows are listed below for reference:
 
 > **calendar.csv**:  #calendarid,calendartype  
 > **calendarshift.csv**:  #calendarid,shiftid,shiftstart,shiftend,shiftnumber,value  
@@ -20,7 +22,4 @@ The csv data files must have exact matching names and the columns/data specified
 > **workcenter.csv**:  #workcenterid,efficiency_calendar,max_setups_per_shift,criticality_index  
 
 
-A data integrity test of the csv text data can be performed by loading this data into a sqlite database; any errors in the data will throw an appropriate SQL error.
-
-Please refer to the wiki article on how to load data into a sqlite database.
-
+A data integrity test of the csv text data can be performed by loading this data into a database; any errors in the data will throw an appropriate SQL error.
