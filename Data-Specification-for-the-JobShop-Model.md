@@ -21,5 +21,12 @@ The csv data files must have exact matching names and the columns/data specified
 > **taskworkcenterassn.csv**:  #taskid,skuid,workcenterid,priority  
 > **workcenter.csv**:  #workcenterid,efficiency_calendar,max_setups_per_shift,criticality_index  
 
+Details to watch for when creating/modifying data files:
+
+1. Since the current format is CSV, text/string values must not have commas in them
+
+2. All date related fields are represented as Timestamps and the currently supported format is: YYYY-MM-DD HH:MI:SS.  Please be sure to always reformat dates and timestamps using the above format if you use Excel or other spreadsheets to create/modify the data files - they have a tendency to change these to their own default formats which will not work when reading the dataset from flat files.
+
+3. Boolean values are represented as CHAR(1) and the supported values are "Y", "y", "T", "t", "1" which represent TRUE and everything else is FALSE.
 
 A data integrity test of the csv text data can be performed by loading this data into a database; any errors in the data will throw an appropriate SQL error.
