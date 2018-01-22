@@ -26,7 +26,7 @@ This script requires 3 arguments.
 
 For example, you could run this python script from the root directory of the project as follows:
 
-> **python scripts/load_sqlite_db.py scripts/load_sequence.txt db/jobshop.db tests/test0001**
+> **python scripts/load_sqlite_db.py scripts/load_sequence.dat db/jobshop.db tests/test0001**
 
 to load the test plan named _test0001_ into the database.  
 
@@ -34,9 +34,7 @@ You could then invoke the application by running the following command:
 
 > **java -jar lib/JobShop.jar jobshop_options.opt**
 
-where the file jobshop_options.txt contains the following lines:
-> input_mode,DATABASE  
-> db_connection_string,"jdbc:sqlite:<full path to the database file>"  
+Check https://github.com/ushnisha/jobshop-minimal/wiki/Configuring-the-Options-File for details on how to configure the option file.
 
 ## Shell script:
 
