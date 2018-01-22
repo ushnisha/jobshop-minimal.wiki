@@ -24,13 +24,13 @@ This script requires 3 arguments.
 
 > 3. Path to the directory containing the csv text files with suitable data.  Any of the tests/testXXXX directories can be used as a template for creating your data.  
 
-For example, you could run this python script from the root directory of the project as follows:
+For example, you can run this python script from the root directory of the project as follows:
 
 > **python scripts/load_sqlite_db.py scripts/load_sequence.dat db/jobshop.db tests/test0001**
 
 to load the test plan named _test0001_ into the database.  
 
-You could then invoke the application by running the following command:
+You can then invoke the application by running the following command:
 
 > **java -jar lib/JobShop.jar jobshop_options.opt**
 
@@ -38,7 +38,7 @@ Check https://github.com/ushnisha/jobshop-minimal/wiki/Configuring-the-Options-F
 
 ## Shell script:
 
-A shell script is also provided in case you are more comfortable using shell scripts as opposed to python scripts.  This approach uses the native loader facility of sqlite and it is possible that for large datasets, this method could be faster that the python script.  No benchmarking tests have been run; so this is just a hypothesis at this time.
+A shell script is also provided in case you are more comfortable using shell scripts as opposed to python scripts.  This approach uses the native loader facility of sqlite and it is possible that for large datasets, this method *may* be faster that the python script.  No benchmarking tests have been run; so this is just a hypothesis at this time.
 
 The shell script is available at: https://github.com/ushnisha/jobshop-minimal/blob/master/scripts/load_sqlite_db.sh
 
@@ -48,7 +48,7 @@ It requires 3 arguments:
 > 2. Path to the database file location  
 > 3. Path to the directory containing the csv data files  
 
-For example, you could run this shell script as follows from the root directory of the project (spacing exaggerated to separate the parameters for easy reading):
+For example, you can run this shell script as follows from the root directory of the project (spacing exaggerated to separate the parameters for easy reading):
 
 > **scripts/load_sqlite_db.sh . db/jobshop.db tests/test0001**
 
@@ -68,7 +68,7 @@ This script requires 3 arguments.
 
 > 3. Path to a csv option file that contains database connection details.  This file would contain the hostname, database name, database username that can be used to connect to the database.  A sample of this file is below.
 
-For example, you could run this shell script from the root directory of the project as follows:
+For example, you can run this shell script from the root directory of the project as follows:
 
 > **scripts/load_mysql_db.sh . tests/test0001 mysql_options.txt**
 
@@ -94,7 +94,7 @@ This script requires 3 arguments.
 
 > 3. Path to a csv option file that contains database connection details.  This file would contain the hostname, database name, database username that can be used to connect to the database.  A sample of this file is below.
 
-For example, you could run this shell script from the root directory of the project as follows:
+For example, you can run this shell script from the root directory of the project as follows:
 
 > **scripts/load_pgsql_db.sh . tests/test0001 pgsql_options.txt**
 
