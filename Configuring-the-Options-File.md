@@ -54,6 +54,26 @@ If we use a database, then it is the responsibility of the user to also modify t
 
 The sqlite3 jdbc driver library provided by https://github.com/xerial/sqlite-jdbc is used in the example above.  Please refer to the official websites for mysql and postgresql to search for appropriate jdbc drivers for these databases.  These files are never included with this project and you will need to obtain them on your own and place them as described above.
 
+### Logging data and logging level:
+
+Two options are provided to log data for debugging purposes.
+
+> **logdir** --> Path to a directory where we create a log file called *jobshop.log*  
+> **debug_level** --> Level of debugging data that is printed to the log file.  It is one of NONE, MINIMAL, STANDARD, DETAILED, and MAXIMAL.  
+
+If the logdir option is not specified, we write the jobshop.log to the directory from which the program is run.
+
+If the debug_level option is not specified or is not one of the valid choices, it defaults to MINIMAL.
+
+### Data cleansing:
+
+> **cleandata** --> Must be set to either true or false (defaults to false) - used only when loading flat files.  
+
+If set to true, we try to clean the dataset and identify "good" and "bad" data records and write to suitable ".good" and ".bad" files in the log directory.  This option is especially useful when we want to load flat files into a database.  It is a good way to identify data integrity constraints and fix them.  The ".good" files can be used to load into a database although there is no guarantee that the data in these files will respect all database integrity constraints.
+
+Also note that "good" and "bad" are vague terms; depending on the order in which data records are processed, the classification of the record as "good" or "bad" can change.  This is just a starting point to sort out your data problems - and by no means the end of your data cleansing effort.
+
+
 ## Option File NOT Specified:
 
 If the option file is not specified, then we automatically look in the "data" subdirectory in the root folder of the project and try to load csv flatfiles from it.  However, we strongly recommend that you use the option file with one of the option combinations described above.
