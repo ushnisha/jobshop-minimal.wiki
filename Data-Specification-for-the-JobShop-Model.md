@@ -20,6 +20,7 @@ The csv data files must have exact matching names and the columns/data specified
 > **taskprecedence.csv**:  #taskid,skuid,predecessor  
 > **taskworkcenterassn.csv**:  #taskid,skuid,workcenterid,priority  
 > **workcenter.csv**:  #workcenterid,efficiency_calendar,max_setups_per_shift,criticality_index  
+>**relworkorder.csv**: #planid,workorderid,lotid,skuid,taskid,startdate,enddate,quantity,workcenterid,demandid
 
 Details to watch for when creating/modifying data files:
 
