@@ -103,3 +103,31 @@ A TaskPlan is a planning instance of a Task.  It has the following properties:
 * The length of the TaskPlan is also affected by the Workcenter that it loads.  The efficiency calendar and holiday schedule of that Workcenter can cause the TaskPlan to be stretched considerably longer than the standard time as defined in the earlier note.
 
 * Each TaskPlan is also aware of the Demand for which it is planned.  It is possible that the TaskPlan quantity need not match the Demand quantity (due to lot-sizing or other considerations).  When the TaskPlan quantity is larger than the corresponding Demand quantity, that will gives us to opportunity to use the excess quantity for some other Demand.  This feature is currently unsupported and for now, we assume that we can always plan the TaskPlan quantity to be lesser than or equal to the Demand quantity.
+
+## ReleasedWorkOrder:
+
+A ReleasedWorkOrder is a released instance of a TaskPlan. It is a representation of what is actually happening on the shop floor. It can override various static model constraints that are usually place on the TaskPlan when the JobShop solver is creating new TaskPlans.
+
+It has the following properties:
+
+* A workorderid representing a unique identifier of this ReleasedWorkOrder
+* A lotid representing one of the one or more lots/splits that make up the ReleasedWorkOrder
+* A task representing the Task which this ReleasedWorkOrder is planned for
+* A plan representing the plan to which this ReleasedWorkOrder belongs
+* A quantity representing the number of units of the part processed in that ReleasedWorkOrder
+* Start date/time of the ReleasedWorkOrder
+* End date/time of the ReleasedWorkOrder
+* Workcenter ID of the resource (if any) loaded by the ReleasedWorkOrder
+* Demand ID of the demand (if any) for which this ReleasedWorkOrder was created/planned
+
+### Notes on the ReleasedWorkOrder Model:
+
+* The quantity of the ReleasedWorkOrder will NOT affect its duration. The duration is user specified and will consume capacity on the associated WorkCenter (if one is specified).
+
+* A ReleasedWorkOrder can also load a Workcenter that is normally not associated with its Task.  This is also a reflection of the fact that on the shop floor, decisions can be made by the user that are not normally available to the solver.
+
+* If a ReleasedWorkOrder is not associated with a specific demand ID, it is free to be consumed by any demand that comes along for that Task.
+
+* Excess quantity of a ReleasedWorkOrder that is assigned to a specific demand ID is not available to any other demand and this excess quantity goes unused by the solver.
+
+* If a ReleasedWorkOrder is placed later than JIT then a demand that uses this ReleasedWorkOrder can be delivered late even if it could have been satisfied on time or early by creating new TaskPlans.  The solver will always try to consume any WIP in the system before creating fresh TaskPlans.  Care must be taken when creating the ReleasedWorkOrders.
