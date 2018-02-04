@@ -74,7 +74,7 @@ For example, you can run this shell script from the root directory of the projec
 
 to load the test plan named _test0001_ into the database.  
 
-A sample mysql_options.csv would contain the following records:
+A sample mysql_options.txt would contain the following records:
 
 > DBNAME,jobshop  
 > DBHOSTNAME,localhost  
@@ -100,7 +100,7 @@ For example, you can run this shell script from the root directory of the projec
 
 to load the test plan named _test0001_ into the database.  
 
-A sample pgsql_options.csv would contain the following records:
+A sample pgsql_options.txt would contain the following records:
 
 > DBNAME,jobshop  
 > DBHOSTNAME,127.0.0.1  
