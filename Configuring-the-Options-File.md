@@ -73,6 +73,11 @@ If set to true, we try to clean the dataset and identify "good" and "bad" data r
 
 Also note that "good" and "bad" are vague terms; depending on the order in which data records are processed, the classification of the record as "good" or "bad" can change.  This is just a starting point to sort out your data problems - and by no means the end of your data cleansing effort.
 
+### Visualizing the plan:
+
+>**export_json** --> Must be set to either true or false (defaults to false).
+
+If set to true, exports a .json file to the logdir location (filename format is jobshop_export_&lt;timestamp&gt;.json).  This file can be imported into the browser utility jobshop.html (available in the utils/ folder) to visualize the plan.
 
 ## Option File NOT Specified:
 
