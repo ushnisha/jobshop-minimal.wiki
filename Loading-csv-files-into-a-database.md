@@ -12,6 +12,8 @@ Of course, you can always choose any other method/tools to populate the database
 
 # Loading csv files into a *sqlite* database:
 
+Please try out **sqlitebrowser** available at http://sqlitebrowser.org/ to load and manage your sqlite database.  If for some reason you want to avoid using sqlitebrowser, then a couple of utility scripts are provided below.
+
 ## Python script:
 
 A python script is available at: https://github.com/ushnisha/jobshop-minimal/blob/master/scripts/load_sqlite_db.py
