@@ -77,7 +77,7 @@ Also note that "good" and "bad" are vague terms; depending on the order in which
 
 >**export_json** --> Must be set to either true or false (defaults to false).
 
-If set to true, exports a .json file to the logdir location (filename format is jobshop_export_&lt;timestamp&gt;.json).  This file can be imported into the browser utility jobshop.html (available in the utils/ folder) to visualize the plan.
+If set to true, exports a .json file to the logdir location (filename format is jobshop_export_&lt;planID&gt;_&lt;timestamp&gt;.json).  This file can be imported into the browser utility jobshop.html (available in the utils/ folder) to visualize the plan.
 
 ## Option File NOT Specified:
 
