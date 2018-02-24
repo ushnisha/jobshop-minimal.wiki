@@ -79,6 +79,13 @@ Also note that "good" and "bad" are vague terms; depending on the order in which
 
 If set to true, exports a .json file to the logdir location (filename format is jobshop_export_&lt;planID&gt;_&lt;timestamp&gt;.json).  This file can be imported into the browser utility jobshop.html (available in the utils/ folder) to visualize the plan.
 
+### Plan/Testplan output:
+
+>**output_mode** --> Must be set to either TESTPLAN or PRODUCTION (defaults to PRODUCTION).
+
+If set to TESTPLAN, a file called jobshop.testplan.out is written to the logdir and can be compared against a suitable expect file.  If set to PRODUCTION, then we do not write this file.  However, in either case, we always write formatted plan data to flatfiles in the logdir (jobshop.demand.out, jobshop.taskplan.out, jobshop.workcenterutil.out) for easy import into a spreadsheet and further analysis.
+
+
 ## Option File NOT Specified:
 
 If the option file is not specified, then we automatically look in the "data" subdirectory in the root folder of the project and try to load csv flatfiles from it.  However, we strongly recommend that you use the option file with one of the option combinations described above.
